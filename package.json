@@ -7,7 +7,7 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "start": "electron .",
-    "dist": "electron-builder --win portable"
+    "dist": "electron-builder --win portable --publish never"
   },
   "build": {
     "appId": "local.pilog.dashboard",
