@@ -12,12 +12,20 @@
   "build": {
     "appId": "local.pilog.dashboard",
     "productName": "Pi-Log",
-    "files": ["src/**/*", "package.json"],
-    "directories": { "output": "dist" },
-    "win": { "target": "portable", "artifactName": "Pi-Log.exe" }
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "portable",
+      "artifactName": "Pi-Log.exe"
+    }
   },
   "devDependencies": {
-    "electron": "^33.0.0",
-    "electron-builder": "^25.0.0"
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
   }
 }
