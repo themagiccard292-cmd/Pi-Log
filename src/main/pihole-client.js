@@ -18,6 +18,10 @@ class PiholeClient {
     try {
       return await this.fetchImpl(this.baseUrl + path, { ...init, signal: AbortSignal.timeout(this.timeoutMs) });
     } catch (e) {
+      const detail = `${e?.message ?? ''} ${e?.cause?.code ?? ''} ${e?.cause?.message ?? ''}`;
+      if (/cert|self[- ]signed|SSL/i.test(detail)) {
+        throw fail('CERT_UNTRUSTED', `Pi-hole at ${this.baseUrl} has a certificate this PC does not trust`);
+      }
       throw fail('UNREACHABLE', `Cannot reach Pi-hole at ${this.baseUrl}`);
     }
   }

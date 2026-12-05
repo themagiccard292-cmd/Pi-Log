@@ -80,3 +80,9 @@ test('many calls hitting an expired session share a single re-login', async (t) 
   await Promise.all(Array.from({ length: 5 }, () => c.get('/api/stats/summary')));
   assert.equal(fake.authCalls(), 2);
 });
+
+test('a certificate failure rejects CERT_UNTRUSTED, not a vague UNREACHABLE', async () => {
+  const fetchImpl = async () => { throw new Error('net::ERR_CERT_AUTHORITY_INVALID'); };
+  const c = new PiholeClient({ baseUrl: 'https://pi.hole', password: 'x', fetchImpl });
+  await assert.rejects(c.login(), code('CERT_UNTRUSTED'));
+});
