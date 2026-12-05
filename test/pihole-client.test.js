@@ -70,3 +70,13 @@ test('non-401 HTTP errors reject HTTP with the status', async (t) => {
   const c = new PiholeClient({ baseUrl: fake.url, password: 'secret' });
   await assert.rejects(c.get('/api/nope'), (e) => e.code === 'HTTP' && e.status === 404);
 });
+
+test('many calls hitting an expired session share a single re-login', async (t) => {
+  const fake = await startFakePihole();
+  t.after(fake.close);
+  const c = new PiholeClient({ baseUrl: fake.url, password: 'secret' });
+  await c.login();
+  fake.expireSessions();
+  await Promise.all(Array.from({ length: 5 }, () => c.get('/api/stats/summary')));
+  assert.equal(fake.authCalls(), 2);
+});

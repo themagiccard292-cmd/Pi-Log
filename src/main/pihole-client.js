@@ -11,6 +11,7 @@ class PiholeClient {
     this.fetchImpl = fetchImpl;
     this.timeoutMs = timeoutMs;
     this.sid = null;
+    this.loginInFlight = null;
   }
 
   async #send(path, init = {}) {
@@ -21,7 +22,12 @@ class PiholeClient {
     }
   }
 
-  async login() {
+  login() {
+    this.loginInFlight ??= this.#doLogin().finally(() => { this.loginInFlight = null; });
+    return this.loginInFlight;
+  }
+
+  async #doLogin() {
     const body = { password: this.password };
     if (this.totp) body.totp = Number.isNaN(Number(this.totp)) ? this.totp : Number(this.totp);
     const res = await this.#send('/api/auth', {
@@ -52,9 +58,12 @@ class PiholeClient {
 
   async get(path) {
     if (!this.sid) await this.login();
+    const usedSid = this.sid;
     let res = await this.#getOnce(path);
     if (res.status === 401) {
-      await this.login();
+      // Someone else may already have logged in again; only log in if the session we used is still current.
+      if (this.sid === usedSid) await this.login();
+      else if (this.loginInFlight) await this.loginInFlight;
       res = await this.#getOnce(path);
     }
     if (!res.ok) throw fail('HTTP', `Pi-hole answered HTTP ${res.status} for ${path}`, res.status);
