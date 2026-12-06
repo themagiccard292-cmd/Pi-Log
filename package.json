@@ -7,7 +7,8 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "start": "electron .",
-    "dist": "electron-builder --win portable --publish never"
+    "dist": "electron-builder --win portable --publish never",
+    "dist:linux": "electron-builder --linux AppImage --publish never"
   },
   "build": {
     "appId": "local.pilog.dashboard",
@@ -22,10 +23,17 @@
     "win": {
       "target": "portable",
       "artifactName": "Pi-Log.exe"
+    },
+    "linux": {
+      "target": "AppImage",
+      "artifactName": "Pi-Log.AppImage",
+      "category": "Network"
     }
   },
   "devDependencies": {
     "electron": "^45.6.1",
     "electron-builder": "^26.18.0"
-  }
+  },
+  "author": "Pi-Log",
+  "homepage": "https://github.com/themagiccard292-cmd/Pi-Log"
 }

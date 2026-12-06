@@ -2,6 +2,9 @@ const path = require('node:path');
 const { app, BrowserWindow, Menu, ipcMain, net, safeStorage, session: electronSession } = require('electron');
 const { createSettings } = require('./settings');
 const { createSession } = require('./session');
+const { needsNoSandbox } = require('./platform');
+
+if (needsNoSandbox({ platform: process.platform, env: process.env })) app.commandLine.appendSwitch('no-sandbox');
 
 const str = (v) => (typeof v === 'string' ? v : '');
 let win = null;

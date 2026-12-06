@@ -6,13 +6,26 @@ blocked-versus-allowed chart. It only reads from your Pi-hole; it never changes 
 
 ## Get the app
 
-Pi-Log ships as a single portable Windows program, `Pi-Log.exe`. Nothing to install.
+Pi-Log ships as a single portable file per system. Nothing to install.
 
-1. Open the **Actions** tab of this repository and pick the latest **Build Windows exe** run.
-2. Download the **Pi-Log-windows** artifact, unzip it, and double-click `Pi-Log.exe`.
+1. Open the **Actions** tab of this repository and pick the latest **Build apps** run.
+2. Download the artifact for your system and unzip it:
+   - **Pi-Log-windows**: double-click `Pi-Log.exe`.
+   - **Pi-Log-linux**: see below.
 
 Windows SmartScreen will warn that the app is from an unknown publisher, because the exe is not code-signed.
 Choose **More info**, then **Run anyway**.
+
+### Linux
+
+```bash
+chmod +x Pi-Log.AppImage
+./Pi-Log.AppImage
+```
+
+- On Ubuntu 22.04 and newer, AppImages need FUSE 2: `sudo apt install libfuse2` (it is `libfuse2t64` on Ubuntu 24.04).
+- Pi-Log turns off Chromium's process sandbox when it runs as an AppImage, because Ubuntu 24.04 and similar systems
+  otherwise refuse to open it. The app only loads its own files and talks to your Pi-hole, but this is a trade-off you should know about.
 
 ## First run
 
@@ -38,4 +51,5 @@ npm install
 npm test          # unit tests, plus browser tests if Playwright is installed
 npm start         # run the app
 npm run dist      # build the portable exe (on Windows)
+npm run dist:linux  # build the AppImage (on Linux)
 ```
